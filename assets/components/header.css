@@ -1,0 +1,98 @@
+@import url("./hamburgers.min.css");
+
+.hamburger.is-active .hamburger-inner,
+.hamburger.is-active .hamburger-inner:after,
+.hamburger.is-active .hamburger-inner:before {
+    background-color: var(--color-font-2)
+
+}
+
+.hamburger-inner,
+.hamburger-inner:after,
+.hamburger-inner:before {
+    background-color: #fff;
+}
+
+.hamburger.is-active:hover,
+.hamburger:hover {
+    opacity: 1
+}
+
+.hamburger {
+    position: relative;
+    z-index: 9999;
+    padding: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    height: 90px;
+    width: 100%;
+    padding: 1rem 2rem;
+    font-family: "Poppins", sans-serif;
+    background-color: var(--color-background-1);
+    transition: all .5s;
+    z-index: 1;
+}
+
+.logo {
+    width: 230px;
+}
+
+.header__menu {
+    display: flex;
+    position: fixed;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    top: 0;
+    background-color: #000;
+    opacity: 0;
+    transition: all .5s;
+    pointer-events: none;
+}
+
+.menu-expand {
+    opacity: 1;
+    pointer-events: inherit;
+}
+
+.header__menu-link a {
+    color: var(--color-font-1);
+    font-size: 48px;
+    font-weight: 500;
+}
+
+@media screen and (min-width: 768px) {
+    .header{
+        padding-inline: 5rem;
+        
+    }
+    .header__menu {
+        position: sticky;
+        opacity: 1;
+        flex-direction: row;
+        pointer-events: inherit;
+    }
+
+    .header__logo {
+    width: 200px;
+}
+
+    .header__menu-link a {
+        color: var(--color-font-1);
+        font-size: 20px;
+        font-weight: 400;
+    }
+
+    .hamburger{
+        display: none;
+    }
+}
